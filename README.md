@@ -25,3 +25,8 @@ shared expert, an MTP draft layer, Gated DeltaNet and full attention).
 |---|---|
 | `docs/research/` | MoE offloading literature (R02), engines and their code (R03), routing (R08), each with its check |
 | `docs/papers/` | 23 papers read from full text, one note each, each checked against the paper; `IDEAS.md` collects the lossless ideas and the rejected ones |
+
+## Licence
+
+MIT, see `LICENSE`. When ggml's kernels are brought in, they keep their own
+MIT notice (ggml authors) next to the code.
