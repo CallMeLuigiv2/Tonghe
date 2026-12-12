@@ -1,0 +1,84 @@
+E17 runs (one row per server start; t/s from the server's own timings)
+
+label | ready s | greedy | decode1 | decode2 | long pp | long gen | hit % | pinned | low avail | low commit | gpu free | err
+fit-1 | 17.2 | 47.701 | 50.338 | 51.124 | 450.28 | 48.61 | - | - | 2130 | 38026 | 847 | 
+cmoe0-1 | 11.35 | 31.119 | 33.73 | 33.963 | 311.59 | 36.293 | - | - | 2273 | 37937 | 7986 | 
+tuned-1 | 13.21 | 59.517 | 74.373 | 77.553 | 396.79 | 60.159 | 97.3 | 12208.0 | 2369 | 31932 | 295 | 
+mtp1-1 | 14.09 | 71.166 | 76.228 | 73.263 | 381.81 | 61.878 | 96.7 | 12208.0 | 1737 | 30797 | 0 | 
+mtp3-1 | 14.47 | 57.993 | 65.662 | 61.278 | 383.26 | 53.816 | 96.2 | 12208.0 | 1618 | 30741 | 0 | 
+mtp3-2 | 14.24 | 57.518 | 61.901 | 59.755 | 381.34 | 49.874 | 96.6 | 12208.0 | 1566 | 30718 | 0 | 
+mtp1-2 | 13.34 | 71.073 | 75.041 | 73.716 | 376.03 | 61.355 | 96.7 | 12208.0 | 1589 | 30670 | 0 | 
+tuned-2 | 13.32 | 57.986 | 74.498 | 77.734 | 398.54 | 60.499 | 97.3 | 12208.0 | 2259 | 31849 | 295 | 
+cmoe0-2 | 11.66 | 30.987 | 34.984 | 34.175 | 315.82 | 35.902 | - | - | 2681 | 38503 | 7986 | 
+fit-2 | 16.97 | 47.056 | 51.326 | 50.946 | 447.36 | 50.33 | - | - | 2465 | 38325 | 847 | 
+
+
+Per setting (the two starts; median of the two = their mean):
+  fit: decode2 [51.124, 50.946] (mean 51.0); decode1 [50.338, 51.326]; greedy [47.701, 47.056]; long prompt [450.28, 447.36]; long gen [48.61, 50.33]
+     fit chose {'layers': 41, 'overflowing': 22, 'gpu_mib': 10048}
+     ready s [17.2, 16.97], warm read s [15.8, 15.8], pinned [None, None], unpinned GiB [None, None], avail at load GiB [None, None], direct I/O [None, None]
+     faults per decode2 token [303, 303], disk MiB in decode2 [28, 28], peak working set MiB [19099, 19103], gpu at exit [{'free': 847, 'self': 10048, 'model': 9346, 'context': 463, 'compute': 238}, {'free': 847, 'self': 10048, 'model': 9346, 'context': 463, 'compute': 238}]
+  cmoe0: decode2 [33.963, 34.175] (mean 34.1); decode1 [33.73, 34.984]; greedy [31.119, 30.987]; long prompt [311.59, 315.82]; long gen [36.293, 35.902]
+     ready s [11.35, 11.66], warm read s [15.8, 15.6], pinned [None, None], unpinned GiB [None, None], avail at load GiB [None, None], direct I/O [None, None]
+     faults per decode2 token [705, 705], disk MiB in decode2 [36, 29], peak working set MiB [18961, 18965], gpu at exit [{'free': 7986, 'self': 3021, 'model': 2324, 'context': 463, 'compute': 234}, {'free': 7986, 'self': 3021, 'model': 2324, 'context': 463, 'compute': 234}]
+  tuned: decode2 [77.553, 77.734] (mean 77.6); decode1 [74.373, 74.498]; greedy [59.517, 57.986]; long prompt [396.79, 398.54]; long gen [60.159, 60.499]
+     ready s [13.21, 13.32], warm read s [15.8, 15.9], pinned [12208.0, 12208.0], unpinned GiB [3.11, 3.11], avail at load GiB [6.8, 6.66], direct I/O [False, False]
+     faults per decode2 token [148, 148], disk MiB in decode2 [25, 25], peak working set MiB [19319, 19320], gpu at exit [{'free': 295, 'self': 10572, 'model': 2324, 'context': 8013, 'compute': 234}, {'free': 295, 'self': 10572, 'model': 2324, 'context': 8013, 'compute': 234}]
+  mtp1: decode2 [73.263, 73.716] (mean 73.5); decode1 [76.228, 75.041]; greedy [71.166, 71.073]; long prompt [381.81, 376.03]; long gen [61.878, 61.355]
+     ready s [14.09, 13.34], warm read s [15.7, 15.7], pinned [12208.0, 12208.0], unpinned GiB [3.53, 3.53], avail at load GiB [6.67, 6.65], direct I/O [False, False]
+     faults per decode2 token [719, 719], disk MiB in decode2 [34, 50], peak working set MiB [20014, 20013], gpu at exit [{'free': 0, 'self': 10607, 'model': 2356, 'context': 8016, 'compute': 234}, {'free': 0, 'self': 10607, 'model': 2356, 'context': 8016, 'compute': 234}]
+     mtp1-1 MTP: per request rate [0.67763, 0.61392, 0.59375, 0.65789], mean len [1.68, 1.61, 1.59, 1.66], per position (whole run) [0.62]
+     mtp1-2 MTP: per request rate [0.67763, 0.61392, 0.59375, 0.65789], mean len [1.68, 1.61, 1.59, 1.66], per position (whole run) [0.62]
+  mtp3: decode2 [61.278, 59.755] (mean 60.5); decode1 [65.662, 61.901]; greedy [57.993, 57.518]; long prompt [383.26, 381.34]; long gen [53.816, 49.874]
+     ready s [14.47, 14.24], warm read s [15.7, 15.7], pinned [12208.0, 12208.0], unpinned GiB [3.53, 3.53], avail at load GiB [6.66, 6.58], direct I/O [False, False]
+     faults per decode2 token [572, 600], disk MiB in decode2 [54, 57], peak working set MiB [20076, 20071], gpu at exit [{'free': 0, 'self': 10611, 'model': 2356, 'context': 8019, 'compute': 234}, {'free': 0, 'self': 10611, 'model': 2356, 'context': 8019, 'compute': 234}]
+     mtp3-1 MTP: per request rate [0.323, 0.33727, 0.2845, 0.35955], mean len [1.96, 2.01, 1.85, 2.07], per position (whole run) [0.636, 0.251, 0.054]
+     mtp3-2 MTP: per request rate [0.30479, 0.29361, 0.26433, 0.32258], mean len [1.91, 1.88, 1.79, 1.94], per position (whole run) [0.58, 0.227, 0.046]
+
+Greedy tokens (256 at temperature 0): first position that differs from each reference (-1 = identical)
+  against fit-1: fit-1 -1, cmoe0-1 13, tuned-1 1, mtp1-1 1, mtp3-1 13, mtp3-2 1, mtp1-2 1, tuned-2 1, cmoe0-2 13, fit-2 -1
+  against tuned-1: fit-1 1, cmoe0-1 1, tuned-1 -1, mtp1-1 25, mtp3-1 1, mtp3-2 25, mtp1-2 25, tuned-2 -1, cmoe0-2 1, fit-2 1
+
+Prompt batch 2048 (-b 2048 -ub 2048), one start each:
+  tuned-ub2048: greedy 59.198, decode1 73.95, decode2 74.225, long prompt 597.19, long gen 54.916, cache 7550.16, hit 97.3, gpu at exit {'free': 0, 'self': 10843, 'model': 2324, 'context': 8013, 'compute': 506}, fit None
+  fit-ub2048: greedy 47.131, decode1 48.821, decode2 50.584, long prompt 606.74, long gen 48.907, cache None, hit None, gpu at exit {'free': 727, 'self': 10081, 'model': 9095, 'context': 463, 'compute': 522}, fit {'layers': 41, 'overflowing': 23, 'gpu_mib': 10081}
+  tuned7040-ub2048: greedy 58.944, decode1 71.863, decode2 75.745, long prompt 594.77, long gen 50.516, cache 7039.09, hit 97.1, gpu at exit {'free': 447, 'self': 10332, 'model': 2324, 'context': 7502, 'compute': 506}, fit None
+
+Diagnosis, back to back: full GPU (ub 2048) against 292 MiB free (ub 512):
+  diag-tuned-ub2048: greedy 59.203, decode1 73.903, decode2 76.161, long prompt 556.66, long gen 62.384, cache 7550.16, hit 97.3, gpu at exit {'free': 0, 'self': 10843, 'model': 2324, 'context': 8013, 'compute': 506}, fit None
+  diag-tuned-ub512: greedy 58.027, decode1 72.714, decode2 76.498, long prompt 397.99, long gen 60.102, cache 7550.16, hit 97.3, gpu at exit {'free': 292, 'self': 10572, 'model': 2324, 'context': 8013, 'compute': 234}, fit None
+
+Same output? 64 greedy tokens, repeated within one server start (first position that differs from repeat 1; -1 = identical)
+  mtp3-a: repeats [40, -1]; position 1 token per repeat [15, 15, 15]; position 1 top-2 [[15, -1.53881], [1597, -1.64102]] (gap 0.1022)
+  fit: repeats [-1, -1]; position 1 token per repeat [1597, 1597, 1597]; position 1 top-2 [[1597, -1.51059], [32, -1.66017]] (gap 0.1496)
+  tuned: repeats [-1, -1]; position 1 token per repeat [15, 15, 15]; position 1 top-2 [[15, -1.54478], [1597, -1.61498]] (gap 0.0702)
+  cmoe0: repeats [-1, -1]; position 1 token per repeat [1597, 1597, 1597]; position 1 top-2 [[1597, -1.53466], [32, -1.70126]] (gap 0.1666)
+  mtp1: repeats [-1, -1]; position 1 token per repeat [15, 15, 15]; position 1 top-2 [[15, -1.58973], [1597, -1.59042]] (gap 0.0007)
+  mtp3-b: repeats [39, 20]; position 1 token per repeat [760, 760, 760]; position 1 top-2 [[760, -1.53331], [1597, -1.58034]] (gap 0.047)
+  mtp3-nobs: repeats [40, -1, 40, -1]; position 1 token per repeat [15, 15, 15, 15, 15]; position 1 top-2 [[15, -1.53881], [1597, -1.64102]] (gap 0.1022)
+  mtp3-nocache: repeats [-1, -1, -1, -1]; position 1 token per repeat [1597, 1597, 1597, 1597, 1597]; position 1 top-2 [[1597, -1.46011], [32, -1.58007]] (gap 0.12)
+  mtp3-fit: repeats [57, 57, 33, 57]; position 1 token per repeat [1597, 1597, 1597, 1597, 1597]; position 1 top-2 [[1597, -1.54269], [15, -1.63856]] (gap 0.0959)
+  from the same starts' logs (det-logs.jsonl): placement chosen by --fit, and MTP drafts accepted per repeat
+    mtp3-a: fit None; drafts accepted/generated per repeat [(27, 106), (29, 99), (27, 106)]
+    fit: fit {'layers': 41, 'overflowing': 22, 'gpu_mib': 10048}
+    tuned: fit None
+    cmoe0: fit None
+    mtp1: fit None; drafts accepted/generated per repeat [(22, 40), (21, 41), (21, 41)]
+    mtp3-b: fit None; drafts accepted/generated per repeat [(28, 105), (32, 91), (33, 88)]
+    mtp3-nobs: fit None; drafts accepted/generated per repeat [(27, 106), (29, 99), (27, 106), (29, 99), (27, 106)]
+    mtp3-nocache: fit None; drafts accepted/generated per repeat [(30, 94), (31, 91), (31, 91), (31, 91), (31, 91)]
+    mtp3-fit: fit {'layers': 42, 'overflowing': 24, 'gpu_mib': 9988}; drafts accepted/generated per repeat [(31, 94), (30, 94), (31, 94), (29, 100), (30, 94)]
+  across starts (repeat 1 of each), first differing position:
+    mtp3-a: mtp3-a -1, fit 1, tuned 25, cmoe0 1, mtp1 42, mtp3-b 1, mtp3-nobs -1, mtp3-nocache 1, mtp3-fit 1
+    fit: mtp3-a 1, fit -1, tuned 1, cmoe0 13, mtp1 1, mtp3-b 1, mtp3-nobs 1, mtp3-nocache 13, mtp3-fit 28
+    tuned: mtp3-a 25, fit 1, tuned -1, cmoe0 1, mtp1 25, mtp3-b 1, mtp3-nobs 25, mtp3-nocache 1, mtp3-fit 1
+    cmoe0: mtp3-a 1, fit 13, tuned 1, cmoe0 -1, mtp1 1, mtp3-b 1, mtp3-nobs 1, mtp3-nocache 16, mtp3-fit 13
+    mtp1: mtp3-a 42, fit 1, tuned 25, cmoe0 1, mtp1 -1, mtp3-b 1, mtp3-nobs 42, mtp3-nocache 1, mtp3-fit 1
+    mtp3-b: mtp3-a 1, fit 1, tuned 1, cmoe0 1, mtp1 1, mtp3-b -1, mtp3-nobs 1, mtp3-nocache 1, mtp3-fit 1
+    mtp3-nobs: mtp3-a -1, fit 1, tuned 25, cmoe0 1, mtp1 42, mtp3-b 1, mtp3-nobs -1, mtp3-nocache 1, mtp3-fit 1
+    mtp3-nocache: mtp3-a 1, fit 13, tuned 1, cmoe0 16, mtp1 1, mtp3-b 1, mtp3-nobs 1, mtp3-nocache -1, mtp3-fit 13
+    mtp3-fit: mtp3-a 1, fit 28, tuned 1, cmoe0 13, mtp1 1, mtp3-b 1, mtp3-nobs 1, mtp3-nocache 13, mtp3-fit -1
+
+Ollama (its own placement and stored settings, MTP drafting 4), raw prompts:
+  ollama-1: ready 71.37 s, ps ['orcarouter/Qwen4-35B-A3B-abliterated:mix-31g    e674639f66b2    31 GB    68%/32% CPU/GPU    16384      llamacpp    9 minutes from now'], greedy 14.49 (256 tok), decode1 33.84 (512), decode2 33.281 (512), long prompt 585.1 (4237 tok), long gen 10.609, low avail 10149, vram 10972
+  ollama-2: ready 16.63 s, ps ['orcarouter/Qwen4-35B-A3B-abliterated:mix-31g    e674639f66b2    31 GB    68%/32% CPU/GPU    16384      llamacpp    9 minutes from now'], greedy 33.871 (256 tok), decode1 34.661 (512), decode2 31.266 (512), long prompt 583.22 (4237 tok), long gen 43.807, low avail 10328, vram 10972

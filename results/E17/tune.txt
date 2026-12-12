@@ -1,0 +1,22 @@
+sha256-9720692b584f5f0945c3e1b98298f7a7a21f81fff3632d1b8465aa86cc9f963e: 15392 MiB of experts, CUDA0 11106 MiB free, cache up to 7572 MiB
+
+  cache MiB  share   t/s  hits
+       1536      0  50.1   78%
+       1536    0.5  45.9   73%
+       1536   0.95  50.3   73%
+       4608      0  64.5   94%
+       4608    0.5  56.8   94%
+       4608   0.95  58.0   92%
+
+machine: uploads 17.1 GiB/s, CPU 36.5 GiB/s, CPU part 2.23 ms, overlap 3.5 ms/GiB, rest 13.90 ms per token, fit within 0.5%
+
+predicted t/s, warm cache:
+  cache MiB      0   0.5    0.8   0.9  0.95  0.98
+        768   40.1  40.2  43.3*  44.2  44.6  44.6
+       1536  49.8*  47.2   49.3  49.9  50.0  49.9
+       3072  60.8*  54.8   55.8  56.0  56.0  55.9
+       4608  66.1*  58.2   58.7  58.8  58.8  58.7
+       6144  68.8*  60.0   60.2  60.3  60.3  60.2
+       7552  70.2*  60.9   61.0  61.1  61.1  61.1
+
+recommended: --moe-cache-mib 7552 --moe-cache-cpu-share 0 (70.2 t/s)
